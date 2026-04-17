@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"name": "Auto_Watering_System",
+			"path": ".."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.ino": "cpp",
+			"arduino.h": "cpp"
+		}
+	}
+}

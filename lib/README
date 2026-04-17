@@ -1,0 +1,12 @@
+# Private Libraries
+
+This project does not currently use any private PlatformIO libraries under `lib/`. The active watering system code lives directly in [include](../include) and [src](../src).
+
+Use this directory only if the project grows into reusable internal libraries such as:
+
+- board support and pin-map packages
+- reusable sensor drivers
+- common filtering or scheduling utilities
+- simulation or hardware abstraction helpers
+
+If a library is added later, give it its own subdirectory and keep the public headers consistent with the rest of the project documentation.

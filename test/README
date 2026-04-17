@@ -1,0 +1,22 @@
+# Tests
+
+This directory is reserved for PlatformIO unit and integration tests for the watering controller.
+
+## Recommended Coverage
+
+The current codebase would benefit most from tests around:
+
+- `ButtonDebounce` press and release thresholds
+- `WateringController` state transitions across `BootDelay`, `Idle`, `WateringAuto`, `WateringManual`, and `Cooldown`
+- moisture threshold behavior for both comparison modes
+- manual override behavior while an automatic watering cycle is already running
+
+## Running Tests
+
+When PlatformIO is installed and the source-tree layout issues in the main README are corrected, run:
+
+```powershell
+pio test
+```
+
+At the moment, there are no implemented tests in this directory.

@@ -1,0 +1,27 @@
+# Header Layout
+
+This directory contains the public interfaces for the watering system modules used by the main sketch and the implementation files in `src/`.
+
+## Modules
+
+- `ButtonDebounce.h`: integrator-based debounce filter and configuration thresholds
+- `ManualWaterButton.h`: button wrapper that reads the configured input pin and exposes edge-triggered press events
+- `MoistureSensor.h`: analog moisture sensor abstraction
+- `StatusLeds.h`: red/green state indicator interface
+- `ValveActuator.h`: valve actuator abstraction used by the controller
+- `WateringController.h`: top-level state machine and timing configuration
+- `ValveActuator` selects its electrical driver per build target so the same controller code can run on the Uno prototype and the XIAO ESP32-C3 production board
+
+## Dependency Direction
+
+Headers are arranged so the project can stay modular:
+
+- `main.cpp` depends on all hardware-facing modules.
+- `WateringController.h` depends on the button, sensor, LED, and valve interfaces.
+- The device headers stay small and avoid cross-coupling where possible.
+
+## Notes For Contributors
+
+- Keep hardware pin numbers and runtime constants centralized in [main.cpp](../main.cpp).
+- Add new module interfaces here and place implementations in the matching file under [src](../src).
+- Source files should include headers from `include/` rather than a non-existent `HEADERS/` directory.
